@@ -5,7 +5,7 @@ pipeline {
 
     environment {
         REPO_NAME      = 'seang454'
-        IMAGE_NAME     = 'jenkins-itp-nextjs'
+        IMAGE_NAME     = 'jenkins-admin-nextjs'
         TAG            = "${GIT_COMMIT[0..6]}"
         CONTAINER_NAME = 'nextjs-app'
         PORT           = '3000'
