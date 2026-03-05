@@ -1,0 +1,286 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Theme configuration */
+:root {
+  /* Brand Colors */
+  --primary: #0f172a;
+  --primary2: #334155;
+  --secondary: #1951cc;
+  --accent: #f59e0b;
+  --accent-hover: #e38519;
+  --secondary-hover: #2563eb;
+  --background-light: #f3f4f6;
+  --background-dark: #0f172a;
+  --background-root: #dbdbdb;
+  --text-white: #ffffff;
+  --text-dark: #4b4b4b;
+
+  --dynamic: var(--primary);
+  --dynamic2: var(--text-dark);
+
+  --font-english: var(--font-english); /* Poppins */
+  --font-khmer: var(--font-khmer); /* Kantumroy Pro */
+
+  /* General UI Tokens */
+  --background: var(--background-light);
+  --foreground: var(--text-dark);
+  --card: #ffffff;
+  --card-foreground: var(--text-dark);
+  --border: #e5e7eb;
+  --radius: 0.625rem;
+  --button: var(--secondary);
+  --search: #59768f;
+
+  /* Muted Colors */
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+
+  /* Destructive Colors */
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  /* Input Colors */
+  --input: #b1b8bf; /* Lighter gray - visible but not too thick */
+  --input-foreground: var(--text-dark);
+
+  /* Ring/Focus */
+  --ring: #2563eb;
+
+  /* Chart Colors */
+  --chart-1: #2563eb;
+  --chart-2: #10b981;
+  --chart-3: #f59e0b;
+  --chart-4: #8b5cf6;
+  --chart-5: #ef4444;
+
+  /* Popover Colors */
+  --popover: #ffffff;
+  --popover-foreground: var(--text-dark);
+}
+
+.dark {
+  --button: var(--secondary);
+  --background: var(--background-dark);
+  --foreground: var(--text-white);
+  --background-root: var(--primary);
+  --card: #1e293b;
+  --card-foreground: var(--text-white);
+  --border: #334155;
+  --dynamic: var(--text-white);
+  --dynamic2: var(--text-white);
+
+  /* Muted Colors - Dark Mode */
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+
+  /* Destructive Colors - Dark Mode */
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  /* Input Colors - Dark Mode */
+  --input: #334155;
+  --input-foreground: var(--text-white);
+
+  /* Ring/Focus - Dark Mode */
+  --ring: #3b82f6;
+
+  /* Chart Colors - Dark Mode (slightly adjusted for better visibility) */
+  --chart-1: #3b82f6;
+  --chart-2: #34d399;
+  --chart-3: #fbbf24;
+  --chart-4: #a78bfa;
+  --chart-5: #f87171;
+
+  /* Popover Colors - Dark Mode */
+  --popover: #1e293b;
+  --popover-foreground: var(--text-white);
+}
+
+/* Tailwind theme bindings */
+@theme inline {
+  --color-dynamic2: var(--dynamic2);
+  --color-button: var(--button);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-background-root: var(--background-root);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --secondary-hover: var(--secondary-hover);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-dynamic: var(--dynamic);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-input: var(--input);
+  --color-input-foreground: var(--input-foreground);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Base styles */
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  body {
+    font-family: var(--font-english), sans-serif;
+  }
+  /* Switch base font automatically by current document language */
+  html[lang="kh"] body {
+    font-family: var(--font-khmer), sans-serif;
+  }
+  html[lang="en"] body {
+    font-family: var(--font-english), sans-serif;
+  }
+  .font-khmer {
+    font-family: var(--font-khmer), sans-serif;
+  }
+}
+
+/* Typography utilities */
+@layer utilities {
+  .text-hero-title {
+    @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-relaxed;
+  }
+  .text-hero-subtitle {
+    @apply text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold;
+  }
+  .text-section-headings {
+    @apply text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold;
+  }
+  .text-subheadings {
+    @apply text-base sm:text-lg md:text-xl lg:text-2xl font-semibold;
+  }
+  .text-body-text {
+    @apply text-sm sm:text-base md:text-lg lg:text-xl font-normal;
+  }
+  .text-small-text {
+    @apply text-xs sm:text-sm md:text-base lg:text-lg font-normal;
+  }
+  .text-buttons {
+    @apply text-sm sm:text-base md:text-lg lg:text-xl font-medium;
+  }
+  .text-navigation-links {
+    @apply text-xs sm:text-sm md:text-base lg:text-lg font-medium;
+  }
+  .text-footer-links {
+    @apply text-xs sm:text-sm md:text-base lg:text-lg font-normal;
+  }
+  .text-quote {
+    @apply text-base sm:text-lg md:text-xl lg:text-2xl italic;
+  }
+  .text-descriptions {
+    @apply text-base sm:text-lg md:text-xl lg:text-2xl font-normal;
+  }
+  .text-display-large {
+    @apply text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold;
+  }
+  .text-display-alt {
+    @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-relaxed;
+  }
+
+  /* Color */
+  /* Active link text */
+  .sidebar-active-text {
+    @apply font-medium;
+    color: white; /* Light mode default */
+  }
+  .dark .sidebar-active-text {
+    color: var(--color-primary); /* Dark mode override */
+  }
+
+  /* Inactive link text */
+  .sidebar-inactive-text {
+    @apply font-medium;
+    color: var(--color-primary); /* Light mode default */
+  }
+  .dark .sidebar-inactive-text {
+    color: white; /* Dark mode override */
+  }
+
+  /* Hide scrollbar while maintaining functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+}
+
+/* Components */
+@layer components {
+  .card {
+    @apply bg-card text-card-foreground p-6 rounded-lg border;
+  }
+}
+
+/* File input styling - ensure content is centered */
+input[type="file"] {
+  display: flex;
+  align-items: center;
+}
+
+input[type="file"]::file-selector-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  background-color: var(--secondary);
+  color: white;
+  transition: background-color 0.2s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background-color: var(--secondary-hover);
+}
+
+/* Dark mode file button */
+.dark input[type="file"]::file-selector-button {
+  background-color: var(--primary);
+}
+
+.dark input[type="file"]::file-selector-button:hover {
+  opacity: 0.9;
+}
+/* Removed duplicate body font that overrode language-specific rules */
+.khmer-text {
+  font-family: var(--font-khmer), serif;
+}
+@keyframes infinite-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-infinite-scroll {
+  display: flex;
+  animation: infinite-scroll 30s linear infinite;
+}
